@@ -142,7 +142,8 @@ $apps =                                                                         
     "Ghisler.TotalCommander"                  # Проводник
     "xanderfrangos.twinkletray"               # Диммер для мониторов
     "Skillbrains.Lightshot"                   # Скриншотер
-    "SoftwareOK.DesktopOK"                    # Организация рабочего стола (просто запоминает расположение ярлыков для каждого разрешения)
+    #"SoftwareOK.DesktopOK"                   # Организация рабочего стола (просто запоминает расположение ярлыков для каждого разрешения)
+    # Folder Explorer                         # Организация рабочего стола (папки как на Android): нет в WinGet, ставится ниже из $remoteApps
     #"iTop.iTopEasyDesktop"                    # Организация рабочего стола (группировка иконок) как https://github.com/PinchToDebug/DeskFrame только лучше
 
     # VPN
@@ -188,6 +189,7 @@ Write-Host "Конец установки приложений через WinGet
 $remoteApps =                                                                                                                            # Список приложений для установки, НЕдоступных в WinGet
 @(                                                                                                       
     @{Url = "https://go.microsoft.com/fwlink/?linkid=2199013&clcid=0x409"; CheckPath = "C:\Program Files (x86)\Microsoft SQL Server Management Studio 18"; DownloadDir = $PSScriptRoot }                     # 18.12.1 нужна для RedGate
+    @{Url = "https://github.com/Cafunw/folder-explorer/releases/download/v0.3.7/Folder.Explorer_0.3.7_x64-setup.exe"; CheckPath = "$env:LOCALAPPDATA\Folder Explorer\folder-explorer.exe"; DownloadDir = $PSScriptRoot; InstallArguments = "/S" } # https://github.com/Cafunw/folder-explorer
    #@{Url = "https://download.anydesk.com/AnyDesk.exe";                    CheckPath = $PSScriptRoot;                                                      DownloadDir = $PSScriptRoot; IsPortable = $true } # 6.0.5 стабильная без лимитов
 )
 foreach ($app in $remoteApps)                                                                                                            # Запуск цикла по списку
